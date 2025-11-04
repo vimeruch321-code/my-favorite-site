@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Futura — футуристический шаблон</title>
+  <meta name="description" content="Футуристический одностраничный шаблон — анимации, стек технологий, интерактивность." />
+
+  <!-- Google Font (необязательно) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ
+       ======================== */
+    :root{
+      --bg-1: #030312;
+      --bg-2: #071028;
+      --glass: rgba(255,255,255,0.06);
+      --accent: #6EE7F6;
+      --accent-2: #8A6CFF;
+      --muted: rgba(255,255,255,0.55);
+      --glass-border: rgba(255,255,255,0.08);
+      --radius: 16px;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* ========================
+       РЕСЕТ И ЛЕЙАУТ
+       ======================== */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(106,90,255,0.08), transparent 8%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(110,231,246,0.04), transparent 6%),
+                 linear-gradient(180deg,var(--bg-1), var(--bg-2));
+      color:#EAF6FF;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .wrap{max-width:1200px;margin:48px auto;padding:32px}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      margin-bottom:28px
+    }
+
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{
+      width:56px;height:56px;border-radius:14px;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 30px rgba(138,108,255,0.16);
+      font-weight:800;color:#041125
+    }
+    .logo h1{font-size:18px;margin:0}
+    .logo p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    /* ========================
+       HERO
+       ======================== */
+    .hero{
+      display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;margin-bottom:36px
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);padding:28px;border:1px solid var(--glass-border);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    }
+
+    .hero h2{font-size:36px;margin:0 0 12px 0;line-height:1.02}
+    .hero p.lead{color:var(--muted);margin:0 0 20px}
+
+    .cta{display:flex;gap:12px}
+    .btn{
+      padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+      background: linear-gradient(90deg,var(--accent),var(--accent-2));color:#041125
+    }
+    .btn.ghost{background:transparent;border:1px solid var(--glass-border;color:var(--muted)); color:var(--muted)}
+
+    /* ========================
+       CARD: mock terminal / device
+       ======================== */
+    .mock{
+      height:420px;border-radius:14px;overflow:hidden;position:relative;
+      display:flex;flex-direction:column;justify-content:space-between;padding:18px
+    }
+    .mock .topbar{display:flex;gap:10px}
+    .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.12)}
+
+    .screen{
+      flex:1;margin-top:12px;border-radius:10px;overflow:hidden;position:relative;background:#01020a;
+      display:flex;align-items:center;justify-content:center;color:#9be7ff;font-weight:600;font-size:14px
+    }
+
+    /* animated grid inside screen */
+    .grid-overlay{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 30px),repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0 1px, transparent 1px 30px);opacity:0.16;mix-blend-mode:overlay}
+
+    /* ========================
+       FEATURES
+       ======================== */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);border:1px solid var(--glass-border)}
+    .feature h3{margin:0 0 8px 0}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* ========================
+       TECH STACK HORIZON
+       ======================== */
+    .tech-line{display:flex;gap:12px;overflow:auto;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,0.03);align-items:center}
+    .chip{min-width:120px;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);text-align:center;font-weight:700}
+
+    /* ========================
+       TIMELINE / CTA
+       ======================== */
+    .timeline{margin:36px 0}
+    .timeline-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+    .timeline-item .dot-small{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--accent),var(--accent-2));flex:0 0 10px;margin-top:6px}
+
+    /* ========================
+       FOOTER
+       ======================== */
+    footer{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* ========================
+       АНИМАЦИИ
+       ======================== */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .float{animation:floaty 6s ease-in-out infinite}
+
+    @keyframes pulseAccent{0%{transform:scale(1);opacity:0.9}50%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:0.9}}
+    .pulse{animation:pulseAccent 4s linear infinite}
+
+    /* RESPONSIVE */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .features{grid-template-columns:1fr}
+      .wrap{padding:18px;margin:18px}
+      .logo .mark{width:44px;height:44px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas for particle background (subtle) -->
+  <canvas id="particles" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.7"></canvas>
+
+  <div class="wrap" style="position:relative;z-index:2">
+    <header>
+      <div class="logo">
+        <div class="mark">F</div>
+        <div>
+          <h1>Futura</h1>
+          <p>Studio · UI · Prototypes</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">О проекте</a>
+        <a href="#tech">Технологии</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h2>Интерфейсы будущего — светящиеся, быстрые и адаптивные.</h2>
+        <p class="lead">One-page шаблон для презентации продукта или портфолио. Включает анимации, стек технологий, интерактивный фон и «mock» экран.</p>
+
+        <div class="cta">
+          <button class="btn">Попробовать демо</button>
+          <button class="btn" onclick="scrollToContact()">Связаться</button>
+        </div>
+
+        <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+          <div style="flex:1">
+            <div class="tech-line">
+              <div class="chip">HTML5</div>
+              <div class="chip">CSS3</div>
+              <div class="chip">Vanilla JS</div>
+              <div class="chip">WebGL / Canvas</div>
+              <div class="chip">SVG</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mock float">
+        <div class="topbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div class="screen">
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:800;">FUTURA OS</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:8px">v2.4 — realtime holo-grid</div>
+          </div>
+          <div class="grid-overlay"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <div style="font-size:12px;color:var(--muted)">Live UI preview</div>
+          <div style="display:flex;gap:8px">
+            <div class="btn pulse" style="padding:8px 12px;font-size:13px">Запустить</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="features">
+        <div class="feature card">
+          <h3>Гибкие анимации</h3>
+          <p>CSS keyframes и GPU-friendly трансформации для плавности и экономного потребления батареи.</p>
+        </div>
+        <div class="feature card">
+          <h3>Web-first</h3>
+          <p>Адаптивность, семантика, доступность и прогрессивное улучшение — сайт работает всегда и везде.</p>
+        </div>
+        <div class="feature card">
+          <h3>Интерактивные холсты</h3>
+          <p>Canvas / WebGL для частиц, визуализаций и 3D-эффектов — всё легко подключается.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech">
+      <h3 style="margin-bottom:12px">Технологии</h3>
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div class="chip">ES2020+</div>
+          <div class="chip">TypeScript (опция)</div>
+          <div class="chip">Three.js</div>
+          <div class="chip">D3 / Recharts</div>
+          <div class="chip">SASS / PostCSS</div>
+          <div class="chip">Tailwind (opt-in)</div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="dot-small"></div>
+            <div>
+              <strong>2025 Q1</strong>
+              <div style="color:var(--muted)">Переход на модульную структуру с компонентами UI и Storybook.</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="dot-small"></div>
+            <div>
+              <strong>2025 Q3</strong>
+              <div style="color:var(--muted)">Интеграция realtime данных, аналитики и A/B экспериментов.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:26px">
+      <div class="card">
+        <h3>Контакты</h3>
+        <p style="color:var(--muted);margin-top:6px">Напишите нам — мы поможем спроетировать интерфейс будущего.</p>
+
+        <form onsubmit="event.preventDefault();alert('Спасибо!\nМы получили вашу заявку.');" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input placeholder="Имя" required style="grid-column:span 1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+          <input placeholder="Email" required style="grid-column:span 1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+          <textarea placeholder="Сообщение" required style="grid-column:span 2;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-height:100px"></textarea>
+          <button class="btn" style="grid-column:span 2">Отправить</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>© Futura Studio — 2025</div>
+      <div style="color:var(--muted)">Сделано с любовью к пикселям</div>
+    </footer>
+  </div>
+
+  <script>
+    // ========== particles (легкие) ===========
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth;
+    let H = canvas.height = innerHeight;
+    const particles = [];
+    const PARTICLE_COUNT = Math.max(40, Math.floor((W*H)/120000));
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+
+    class P{constructor(){this.reset()}
+      reset(){this.x=rand(0,W);this.y=rand(0,H);this.vx=rand(-0.2,0.2);this.vy=rand(-0.2,0.2);this.r=rand(0.6,1.8);this.alpha=rand(0.05,0.18)}
+      step(){this.x+=this.vx;this.y+=this.vy; if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset();}
+      draw(){ctx.beginPath();ctx.fillStyle='rgba(110,231,246,'+this.alpha+')';ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fill()}
+    }
+
+    for(let i=0;i<PARTICLE_COUNT;i++)particles.push(new P())
+
+    function loop(){ctx.clearRect(0,0,W,H);
+      for(const p of particles){p.step();p.draw();}
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // Resize
+    addEventListener('resize',()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight});
+
+    // Simple helper
+    function scrollToContact(){document.getElementById('contact').scrollIntoView({behavior:'smooth'});} 
+
+    // Subtle parallax on hero mock-screen
+    document.addEventListener('mousemove', e=>{
+      const mX = (e.clientX - innerWidth/2)/ (innerWidth/2);
+      const mY = (e.clientY - innerHeight/2)/ (innerHeight/2);
+      document.querySelectorAll('.mock').forEach(el=>{el.style.transform = `translate3d(${mX*8}px, ${mY*6}px, 0) rotate(${mX*1.8}deg)`});
+    });
+
+  </script>
+</body>
+</html>
